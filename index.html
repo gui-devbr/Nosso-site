@@ -146,9 +146,10 @@
       display: grid;
       place-items: center;
       text-align: center;
-      transition: opacity .75s ease,
-                  transform .75s ease,
-                  filter .75s ease;
+      transition:
+        opacity .75s ease,
+        transform .75s ease,
+        filter .75s ease;
     }
 
     /* Cartão do contador */
@@ -253,6 +254,26 @@
       pointer-events: none;
     }
 
+    /* Mudança de atmosfera */
+    body.is-transitioning {
+      animation: atmosphere-change 2s ease forwards;
+    }
+
+    @keyframes atmosphere-change {
+      0% {
+        filter: brightness(1);
+      }
+
+      50% {
+        filter: brightness(1.35);
+      }
+
+      100% {
+        filter: brightness(1.1);
+      }
+    }
+
+    /* Cartão da segunda tela */
     .reveal-card {
       width: min(100%, 590px);
       padding: 48px 28px;
@@ -274,7 +295,31 @@
       line-height: 1.7;
     }
 
-    /* Animações */
+    /* Entrada cinematográfica */
+    .reveal-screen.is-visible .reveal-card {
+      animation: card-arrival 1.4s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes card-arrival {
+      0% {
+        opacity: 0;
+        transform: translateY(45px) scale(.82);
+        filter: blur(12px);
+      }
+
+      65% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.025);
+        filter: blur(0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Animações gerais */
     @keyframes twinkle {
       from { opacity: .48; }
       to { opacity: 1; }
@@ -459,9 +504,14 @@
 
       hasRevealed = true;
 
+      // Inicia a mudança de atmosfera.
+      document.body.classList.add("is-transitioning");
+
+      // Faz o contador desaparecer.
       countdownScreen.classList.add("is-leaving");
       countdownScreen.setAttribute("aria-hidden", "true");
 
+      // Revela a próxima tela.
       window.setTimeout(() => {
         revealScreen.classList.add("is-visible");
         revealScreen.setAttribute("aria-hidden", "false");
@@ -472,6 +522,7 @@
     function updateCountdown() {
       const remaining = targetDate - Date.now();
 
+      // Quando a contagem termina.
       if (remaining <= 0) {
         daysElement.textContent = "00";
         hoursElement.textContent = "00";
