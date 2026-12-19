@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -35,7 +36,8 @@
         linear-gradient(135deg, #160710, #3a1024 52%, #210b17);
     }
 
-    /* Estrelas */
+    /* ESTRELAS */
+
     .stars,
     .stars::before,
     .stars::after {
@@ -65,7 +67,8 @@
       animation-duration: 12s;
     }
 
-    /* Corações flutuantes */
+    /* CORAÇÕES FLUTUANTES */
+
     .floating-hearts {
       position: fixed;
       inset: 0;
@@ -131,7 +134,8 @@
       animation-delay: -5s;
     }
 
-    /* Estrutura principal */
+    /* ESTRUTURA PRINCIPAL */
+
     .stage {
       position: relative;
       z-index: 2;
@@ -152,7 +156,8 @@
         filter .75s ease;
     }
 
-    /* Cartão do contador */
+    /* CARTÃO DO CONTADOR */
+
     .countdown-card {
       width: min(100%, 650px);
       padding: clamp(28px, 6vw, 54px);
@@ -189,7 +194,8 @@
       line-height: 1.6;
     }
 
-    /* Timer */
+    /* TIMER */
+
     .timer {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -231,7 +237,8 @@
       letter-spacing: .16em;
     }
 
-    /* Tela de revelação */
+    /* TRANSIÇÃO ENTRE AS TELAS */
+
     .reveal-screen {
       opacity: 0;
       transform: translateY(22px) scale(.97);
@@ -246,7 +253,6 @@
       pointer-events: auto;
     }
 
-    /* Saída do contador */
     .countdown-screen.is-leaving {
       opacity: 0;
       transform: scale(1.035);
@@ -254,48 +260,29 @@
       pointer-events: none;
     }
 
-    /* Mudança de atmosfera */
     body.is-transitioning {
       animation: atmosphere-change 2s ease forwards;
     }
 
     @keyframes atmosphere-change {
-      0% {
-        filter: brightness(1);
-      }
-
-      50% {
-        filter: brightness(1.35);
-      }
-
-      100% {
-        filter: brightness(1.1);
-      }
+      0% { filter: brightness(1); }
+      50% { filter: brightness(1.35); }
+      100% { filter: brightness(1.1); }
     }
 
-    /* Cartão da segunda tela */
+    /* SEGUNDA TELA */
+
     .reveal-card {
       width: min(100%, 590px);
-      padding: 48px 28px;
-      border: 1px solid rgba(232, 196, 162, .24);
-      border-radius: 28px;
-      background: rgba(38, 10, 23, .76);
-      box-shadow: 0 24px 90px rgba(0, 0, 0, .34);
-      backdrop-filter: blur(14px);
+      min-height: 430px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
     }
 
-    .reveal-card h2 {
-      margin: 0 0 14px;
-      font-size: clamp(2rem, 6vw, 3rem);
-    }
-
-    .reveal-card p {
-      margin: 0;
-      color: rgba(255, 250, 255, .76);
-      line-height: 1.7;
-    }
-
-    /* Entrada cinematográfica */
     .reveal-screen.is-visible .reveal-card {
       animation: card-arrival 1.4s cubic-bezier(.2,.8,.2,1) both;
     }
@@ -319,7 +306,306 @@
       }
     }
 
-    /* Animações gerais */
+    .envelope-heading {
+      margin: 0 0 9px;
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .envelope-description {
+      margin: 0 0 35px;
+      color: rgba(255, 250, 255, .72);
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+
+    /* CENA DO ENVELOPE */
+
+    .envelope-scene {
+      position: relative;
+      width: min(100%, 360px);
+      height: 270px;
+      perspective: 1100px;
+      isolation: isolate;
+    }
+
+    .envelope {
+      position: absolute;
+      width: 100%;
+      height: 205px;
+      left: 0;
+      bottom: 10px;
+      transform-style: preserve-3d;
+    }
+
+    /* SOMBRA */
+
+    .envelope-shadow {
+      position: absolute;
+      width: 85%;
+      height: 28px;
+      left: 7.5%;
+      bottom: -5px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, .38);
+      filter: blur(15px);
+      transition: .8s ease;
+    }
+
+    .envelope.is-open .envelope-shadow {
+      transform: scale(.85);
+      opacity: .55;
+    }
+
+    /* PARTE TRASEIRA */
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #a84968, #70213e);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .28);
+      z-index: 1;
+    }
+
+    /* CARTA */
+
+    .letter {
+      position: absolute;
+      z-index: 2;
+      left: 7%;
+      bottom: 8px;
+      width: 86%;
+      height: 180px;
+      padding: 22px 17px;
+      border-radius: 5px;
+      color: #542338;
+      background: linear-gradient(145deg, #fffaf2, #f0dfd2);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, .16);
+      overflow: hidden;
+      transform: translateY(0);
+      transition:
+        top .78s cubic-bezier(.2,.8,.2,1),
+        left .78s cubic-bezier(.2,.8,.2,1),
+        width .78s cubic-bezier(.2,.8,.2,1),
+        height .78s cubic-bezier(.2,.8,.2,1),
+        padding .65s ease,
+        border-radius .65s ease,
+        transform .78s cubic-bezier(.2,.8,.2,1),
+        box-shadow .9s ease;
+    }
+
+    .letter-content {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .7s ease .9s, transform .7s ease .9s;
+    }
+
+    .letter h2 {
+      margin: 0 0 12px;
+      color: #782b49;
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+
+    .letter p {
+      margin: 0;
+      color: #684454;
+      font-family: Georgia, serif;
+      font-size: .88rem;
+      line-height: 1.65;
+    }
+
+    .letter-decoration {
+      margin-top: 15px;
+      color: #a34b69;
+      font-size: 1.3rem;
+    }
+
+    /* FRENTE DO ENVELOPE */
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      overflow: hidden;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #9b3c5d, #70213e);
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(35deg, #70213e, #a84968);
+      clip-path: polygon(0 0, 50% 58%, 0 100%);
+      opacity: .95;
+    }
+
+    .envelope-side {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #85304e, #642039);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+    }
+
+    /* ABA SUPERIOR */
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      background: linear-gradient(145deg, #b75a76, #87304f);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      backface-visibility: visible;
+      transition:
+        transform .9s cubic-bezier(.4,0,.2,1),
+        z-index 0s .45s;
+    }
+
+    /* BOTÃO DO SELO */
+
+    .heart-seal {
+      position: absolute;
+      z-index: 7;
+      top: 84px;
+      left: 50%;
+      width: 57px;
+      height: 57px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 224, 218, .5);
+      border-radius: 50%;
+      color: #fff1e9;
+      background: radial-gradient(circle at 35% 25%, #d98299, #8f294d 75%);
+      box-shadow:
+        0 5px 18px rgba(0, 0, 0, .28),
+        inset 0 1px 5px rgba(255, 255, 255, .3);
+      font-size: 25px;
+      cursor: pointer;
+      transform: translateX(-50%);
+      transition:
+        opacity .35s ease,
+        transform .45s ease,
+        box-shadow .35s ease;
+      animation: seal-pulse 2s ease-in-out infinite;
+    }
+
+    .heart-seal:hover {
+      box-shadow:
+        0 0 25px rgba(232, 168, 184, .55),
+        0 5px 18px rgba(0, 0, 0, .28);
+    }
+
+    .heart-seal:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    @keyframes seal-pulse {
+      0%, 100% {
+        box-shadow: 0 5px 18px rgba(0,0,0,.28);
+      }
+
+      50% {
+        box-shadow:
+          0 0 24px rgba(232,168,184,.42),
+          0 5px 18px rgba(0,0,0,.28);
+      }
+    }
+
+    /* ESTADO ABERTO */
+
+    .envelope.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope.is-open .heart-seal {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) scale(.35) rotate(25deg);
+      animation: none;
+    }
+
+    .envelope.is-open .letter {
+      height: 245px;
+      transform: translateY(-145px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
+    }
+
+    .envelope.is-open .letter-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* INSTRUÇÃO E BOTÃO */
+
+    .envelope-hint {
+      margin: 24px 0 0;
+      color: rgba(255, 250, 255, .65);
+      font-size: .8rem;
+      letter-spacing: .08em;
+      transition: opacity .4s ease;
+    }
+
+    .envelope.is-open ~ .envelope-hint {
+      opacity: 0;
+    }
+
+    .reopen-button {
+      margin-top: 16px;
+      padding: 10px 18px;
+      border: 1px solid rgba(232, 196, 162, .35);
+      border-radius: 30px;
+      color: var(--gold);
+      background: rgba(80, 20, 43, .55);
+      font-size: .8rem;
+      letter-spacing: .06em;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: .4s ease;
+    }
+
+    .reopen-button:hover {
+      background: rgba(143, 41, 77, .55);
+    }
+
+    .reopen-button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .reopen-button.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* ANIMAÇÕES GERAIS */
+
     @keyframes twinkle {
       from { opacity: .48; }
       to { opacity: 1; }
@@ -331,17 +617,13 @@
         opacity: 0;
       }
 
-      12% {
-        opacity: .42;
-      }
+      12% { opacity: .42; }
 
       50% {
         transform: translate3d(22px, -58vh, 0) rotate(9deg) scale(1);
       }
 
-      88% {
-        opacity: .34;
-      }
+      88% { opacity: .34; }
 
       100% {
         transform: translate3d(-14px, -118vh, 0) rotate(-7deg) scale(.86);
@@ -349,7 +631,8 @@
       }
     }
 
-    /* Responsividade */
+    /* RESPONSIVIDADE */
+
     @media (max-width: 520px) {
       body {
         padding: 14px;
@@ -372,9 +655,224 @@
         font-size: .61rem;
         letter-spacing: .06em;
       }
+
+      .reveal-card {
+        min-height: 420px;
+        padding: 15px 5px;
+      }
+
+      .envelope-scene {
+        width: min(100%, 330px);
+        height: 250px;
+      }
+
+      .envelope {
+        height: 185px;
+      }
+
+      .envelope-flap {
+        height: 105px;
+      }
+
+      .heart-seal {
+        top: 75px;
+        width: 52px;
+        height: 52px;
+      }
+
+      .envelope.is-open .letter {
+        height: 230px;
+        transform: translateY(-130px);
+      }
+
+      .letter {
+        height: 165px;
+        padding: 18px 14px;
+      }
+
+      .letter h2 {
+        font-size: 1.25rem;
+      }
+
+      .letter p {
+        font-size: .82rem;
+      }
+
+      .envelope-description {
+        margin-bottom: 28px;
+      }
     }
 
-    /* Acessibilidade */
+    @media (max-height: 650px) {
+      .stage {
+        min-height: 410px;
+      }
+
+      .reveal-card {
+        transform: scale(.88);
+      }
+    }
+
+    /* CARTA QUE SE DESDOBRA */
+
+    .letter-content {
+      width: 100%;
+    }
+
+    .letter-intro {
+      margin: 0;
+    }
+
+    .continue-button,
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 17px;
+      padding: 9px 17px;
+      border: 1px solid rgba(143, 41, 77, .35);
+      border-radius: 24px;
+      color: #782b49;
+      background: rgba(255, 255, 255, .55);
+      font: 600 .78rem Arial, Helvetica, sans-serif;
+      letter-spacing: .03em;
+      cursor: pointer;
+      transition: background .25s ease, transform .25s ease;
+    }
+
+    .continue-button:hover,
+    .back-button:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    .letter-full-content {
+      display: none;
+      padding-bottom: 12px;
+      text-align: left;
+    }
+
+    .letter-full-content h2 {
+      margin: 0 0 22px;
+      text-align: center;
+      font-size: clamp(1.45rem, 4vw, 2rem);
+    }
+
+    .letter-full-content h3 {
+      margin: 28px 0 10px;
+      color: #8f294d;
+      font-family: Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 400;
+    }
+
+    .letter-full-content p {
+      margin: 0 0 13px;
+      font-size: .96rem;
+      line-height: 1.85;
+    }
+
+    .letter-full-content .story-ending {
+      margin-top: 22px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /*
+      A carta expandida é movida para o body pelo JavaScript.
+      Assim, ela escapa dos elementos animados do envelope e fica
+      centralizada na tela inteira, sem deslocamentos laterais.
+    */
+    .letter.is-expanded {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 10000;
+      width: min(88vw, 720px);
+      height: min(84vh, 860px);
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      padding: clamp(22px, 4vw, 42px);
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid rgba(143, 41, 77, .12);
+      border-radius: 14px;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 100vmax rgba(18, 3, 11, .78),
+                  0 25px 90px rgba(0, 0, 0, .48);
+      scrollbar-width: thin;
+      scrollbar-color: #c58a9e transparent;
+    }
+
+    .letter.is-expanded .letter-content {
+      opacity: 1;
+      transform: none;
+      transition: opacity .55s ease .2s, transform .55s ease .2s;
+    }
+
+    .letter.is-expanded .letter-intro,
+    .letter.is-expanded .letter-decoration,
+    .letter.is-expanded .continue-button {
+      display: none;
+    }
+
+    .letter.is-expanded .letter-full-content {
+      display: block;
+      animation: full-letter-appear .75s ease both;
+    }
+
+    @keyframes full-letter-appear {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .letter.is-expanded {
+        width: 92vw;
+        height: min(86dvh, 900px);
+        max-height: calc(100dvh - 24px);
+        padding: 23px 19px calc(24px + env(safe-area-inset-bottom));
+        border-radius: 12px;
+      }
+
+      .letter-full-content h2 {
+        margin-bottom: 19px;
+        font-size: 1.5rem;
+      }
+
+      .letter-full-content h3 {
+        margin-top: 24px;
+        font-size: 1.08rem;
+      }
+
+      .letter-full-content p {
+        font-size: .91rem;
+        line-height: 1.78;
+      }
+
+      .back-button {
+        min-height: 42px;
+        padding: 10px 18px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .letter.is-expanded {
+        width: 94vw;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .letter-full-content p {
+        font-size: .88rem;
+      }
+    }
+
+    /* ACESSIBILIDADE */
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: .01ms !important;
@@ -388,10 +886,12 @@
 
 <body>
 
-  <!-- Fundo estrelado -->
+  <!-- FUNDO ESTRELADO -->
+
   <div class="stars" aria-hidden="true"></div>
 
-  <!-- Corações -->
+  <!-- CORAÇÕES FLUTUANTES -->
+
   <div class="floating-hearts" aria-hidden="true">
     <span>♡</span>
     <span>♥</span>
@@ -403,7 +903,8 @@
 
   <main class="stage">
 
-    <!-- Primeira tela: contador -->
+    <!-- PRIMEIRA TELA: CONTADOR -->
+
     <section
       class="screen countdown-screen"
       id="countdownScreen"
@@ -451,37 +952,193 @@
       </div>
     </section>
 
-    <!-- Segunda tela: futura carta -->
+    <!-- SEGUNDA TELA: ENVELOPE -->
+
     <section
       class="screen reveal-screen"
       id="revealScreen"
       aria-live="polite"
       aria-hidden="true"
     >
+
       <div class="reveal-card">
 
-        <p class="eyebrow">Chegou o momento</p>
+        <p class="envelope-heading">Chegou o momento</p>
 
-        <h2>Surpresa! ✨</h2>
-
-        <p>
-          Esta é a próxima parte da experiência.
-          Em breve, vamos colocar sua carta aqui.
+        <p class="envelope-description">
+          Algumas palavras merecem ser abertas com calma.
         </p>
 
+        <div class="envelope-scene">
+
+          <div class="envelope" id="envelope">
+
+            <div class="envelope-shadow"></div>
+
+            <div class="envelope-back"></div>
+
+            <!-- CARTA -->
+
+            <article class="letter" id="letter">
+
+              <div class="letter-content">
+                <div class="letter-intro">
+                  <h2>Para você... ♡</h2>
+                  <p>
+                    Era uma vez duas pessoas que, em um dia qualquer,
+                    acabaram se encontrando sem nem planejar...
+                  </p>
+                  <button class="continue-button" id="continueButton" type="button">
+                    Continuar <span aria-hidden="true">♡</span>
+                  </button>
+                </div>
+
+                <div class="letter-full-content" id="fullLetterContent">
+                  <h2>Uma pequena história... ♡</h2>
+
+                  <h3>Era uma vez...</h3>
+                  <p>
+                    Era uma vez duas pessoas que, em um dia qualquer, acabaram se encontrando sem nem planejar.
+                    Engraçado pensar que, naquele dia, nenhuma das duas estava realmente planejando jogar.
+                    Mas, de alguma forma, as coisas aconteceram. Talvez tenha sido apenas uma coincidência.
+                    Talvez o universo tenha resolvido escrever uma pequena parte dessa história.
+                    E foi assim que começou algo que nenhum dos dois estava esperando...
+                  </p>
+
+                  <h3>E assim, a história continuou...</h3>
+                  <p>
+                    E olha só, parabéns aos dois! No dia em que esta carta está sendo lida, fazem exatamente
+                    16 dias desde que seus caminhos se cruzaram. 🎉
+                  </p>
+                  <p>
+                    Dezesseis dias! Pode parecer pouco, e talvez realmente seja. Afinal, ainda há muito para
+                    descobrir sobre o outro. Mas não se enganem, porque nesse tempinho já aconteceu bastante coisa!
+                  </p>
+                  <p>
+                    Eles se conheceram, descobriram várias coisas um sobre o outro e compartilharam conversas
+                    de todos os tipos: profundas, leves, inesperadas e até algumas que talvez seja melhor não
+                    contar por aqui... 🤭
+                  </p>
+                  <p>
+                    Entre brincadeiras, provocações, risadas e assuntos que surgiam do nada, foram conhecendo
+                    diferentes lados um do outro.
+                  </p>
+                  <p>
+                    E talvez seja justamente isso que torne tudo tão bom: poder conversar sobre praticamente
+                    qualquer coisa, rir de qualquer besteira e, quando menos esperarem, acabar em uma conversa
+                    daquelas que fazem o tempo passar sem perceber.
+                  </p>
+                  <p>
+                    Afinal, não são apenas os grandes acontecimentos que tornam uma história especial.
+                    Às vezes, são os pequenos momentos, a liberdade de ser quem se é e a companhia de alguém
+                    que fazem toda a diferença.
+                  </p>
+                  <p>E, para esses dois, ainda existem muitas páginas em branco. ❤️</p>
+
+                  <h3>E havia algo que talvez ele ainda não tivesse percebido...</h3>
+                  <p>
+                    Mas, para entender por que aquela pessoa se tornou tão especial, talvez fosse necessário
+                    voltar um pouquinho no tempo.
+                  </p>
+                  <p>
+                    Antes daquele encontro, ele vinha de uma fase um tanto complicada. Mesmo estando bem consigo
+                    mesmo, havia momentos em que sentia falta de ter alguém com quem conversar de verdade.
+                    Não era por falta de amigos, muito pelo contrário. Era apenas que, naquela época, já não
+                    sentia tanta vontade de compartilhar seus dias com as pessoas de sempre.
+                  </p>
+                  <p>
+                    Até que, em um dia completamente comum, em um jogo quadrado chamado <em>Desastres Naturais</em>,
+                    apareceu alguém que mudaria um pouquinho a forma como seus dias aconteciam. KAKAKA.
+                  </p>
+                  <p>
+                    E o mais interessante é que não foi algo instantâneo. Aos poucos, ele foi conhecendo aquela
+                    garota, descobrindo sua personalidade, seu jeito de conversar, suas brincadeiras e tantas
+                    outras pequenas coisas que a tornavam única aos olhos dele.
+                  </p>
+                  <p>Sem perceber, começou a gostar cada vez mais da companhia dela.</p>
+                  <p>
+                    E talvez ela nem imagine o quanto isso significa. Porque, às vezes, alguém chega sem fazer
+                    grandes promessas, sem anunciar que vai se tornar importante. Simplesmente aparece, conversa,
+                    compartilha momentos e, quando percebemos, já ocupa um lugar muito querido na nossa vida.
+                  </p>
+                  <p>E foi assim que ela se tornou alguém muito especial para ele. ❤️</p>
+
+                  <h3>E quanto ao resto dessa história...</h3>
+                  <p>Bem, isso ainda ninguém sabe.</p>
+                  <p>
+                    Talvez venham novas conversas, novas brincadeiras, descobertas inesperadas e muitos outros
+                    momentos que, por enquanto, nem existem na imaginação desses dois.
+                  </p>
+                  <p>
+                    Mas, se há algo que essa pequena história já ensinou, é que algumas pessoas tornam nossos
+                    dias mais especiais simplesmente por fazerem parte deles.
+                  </p>
+                  <p>
+                    E, para ele, conhecer aquela garota foi uma dessas coisas boas que acontecem sem aviso.
+                  </p>
+                  <p>Então, Lari, se existe uma mensagem que ele gostaria que você levasse desta carta, é simplesmente esta:</p>
+                  <p><strong>Obrigado por ter aparecido naquela partida aleatória. Obrigado por ser quem você é e por tornar esses dias tão especiais. ❤️</strong></p>
+                  <p>E que venham muitas outras páginas, porque essa história ainda tem muito para contar.</p>
+                  <p class="story-ending">Fim... por enquanto. ♡</p>
+                  <div style="text-align:center">
+                    <button class="back-button" id="backButton" type="button">Voltar ao envelope</button>
+                  </div>
+                </div>
+
+                <div class="letter-decoration">♡</div>
+              </div>
+
+            </article>
+
+            <!-- FRENTE DO ENVELOPE -->
+
+            <div class="envelope-side"></div>
+            <div class="envelope-front"></div>
+
+            <!-- ABA SUPERIOR -->
+
+            <div class="envelope-flap"></div>
+
+            <!-- SELO -->
+
+            <button
+              class="heart-seal"
+              id="heartSeal"
+              type="button"
+              aria-label="Abrir o envelope"
+            >
+              ♥
+            </button>
+
+          </div>
+
+        </div>
+
+        <p class="envelope-hint" id="envelopeHint">
+          Toque no coração para abrir
+        </p>
+
+        <button
+          class="reopen-button"
+          id="reopenButton"
+          type="button"
+        >
+          Fechar envelope
+        </button>
+
       </div>
+
     </section>
 
   </main>
 
   <script>
-    // Data-alvo: 25/12/2026 à meia-noite,
-    // no horário de Brasília (UTC-3).
-    const targetDate = new Date(
-      "2026-12-25T00:00:00-03:00"
-    ).getTime();
+    // TIMER DE TESTE: 5 SEGUNDOS.
 
-    // Elementos do HTML
+    const targetDate = Date.now() + 5000;
+
+    // ELEMENTOS DO CONTADOR
+
     const daysElement = document.getElementById("days");
     const hoursElement = document.getElementById("hours");
     const minutesElement = document.getElementById("minutes");
@@ -493,36 +1150,142 @@
     let hasRevealed = false;
     let countdownInterval = null;
 
-    // Adiciona zero à esquerda quando necessário.
+    // ELEMENTOS DO ENVELOPE
+
+    const envelope = document.getElementById("envelope");
+    const heartSeal = document.getElementById("heartSeal");
+    const reopenButton = document.getElementById("reopenButton");
+    const envelopeHint = document.getElementById("envelopeHint");
+    const letter = document.getElementById("letter");
+    const continueButton = document.getElementById("continueButton");
+    const backButton = document.getElementById("backButton");
+    const letterHome = letter.parentNode;
+    const letterHomeNextSibling = letter.nextSibling;
+
+    let envelopeIsOpen = false;
+
+    // ADICIONA ZERO À ESQUERDA.
+
     function pad(number) {
       return String(number).padStart(2, "0");
     }
 
-    // Anima a transição para a próxima tela.
+    // TRANSIÇÃO PARA A SEGUNDA TELA.
+
     function revealNextScreen() {
       if (hasRevealed) return;
 
       hasRevealed = true;
 
-      // Inicia a mudança de atmosfera.
       document.body.classList.add("is-transitioning");
 
-      // Faz o contador desaparecer.
       countdownScreen.classList.add("is-leaving");
       countdownScreen.setAttribute("aria-hidden", "true");
 
-      // Revela a próxima tela.
       window.setTimeout(() => {
         revealScreen.classList.add("is-visible");
         revealScreen.setAttribute("aria-hidden", "false");
       }, 450);
     }
 
-    // Atualiza o contador.
+    // ABRIR ENVELOPE.
+
+    function openEnvelope() {
+      if (envelopeIsOpen) return;
+
+      envelopeIsOpen = true;
+
+      envelope.classList.add("is-open");
+
+      heartSeal.setAttribute("aria-expanded", "true");
+      heartSeal.setAttribute("aria-label", "Envelope aberto");
+
+      envelopeHint.textContent = "Uma mensagem especial para você.";
+
+      window.setTimeout(() => {
+        reopenButton.classList.add("is-visible");
+      }, 1500);
+    }
+
+    // EXPANDIR A CARTA PARA REVELAR A HISTÓRIA COMPLETA.
+
+    function expandLetter() {
+      if (letter.classList.contains("is-expanded")) return;
+
+      const startRect = letter.getBoundingClientRect();
+
+      // Move a carta para o body para centralizar em relação à tela inteira.
+      document.body.appendChild(letter);
+
+      // Começa exatamente na posição original da folha.
+      letter.style.position = "fixed";
+      letter.style.top = `${startRect.top}px`;
+      letter.style.left = `${startRect.left}px`;
+      letter.style.width = `${startRect.width}px`;
+      letter.style.height = `${startRect.height}px`;
+      letter.style.transform = "none";
+      letter.style.transition = "none";
+
+      letter.classList.add("is-expanded");
+      letter.setAttribute("aria-label", "Carta completa");
+
+      // Força o navegador a registrar o estado inicial da animação.
+      void letter.offsetWidth;
+
+      requestAnimationFrame(() => {
+        letter.removeAttribute("style");
+        backButton.focus({ preventScroll: true });
+      });
+    }
+
+    // VOLTAR À CARTA PEQUENA.
+
+    function collapseLetter() {
+      if (!letter.classList.contains("is-expanded")) return;
+
+      letter.classList.remove("is-expanded");
+      letter.removeAttribute("aria-label");
+      letter.removeAttribute("style");
+
+      letterHome.insertBefore(letter, letterHomeNextSibling);
+
+      letter.scrollTop = 0;
+      continueButton.focus({ preventScroll: true });
+    }
+
+    // FECHAR ENVELOPE.
+
+    function closeEnvelope() {
+      if (letter.classList.contains("is-expanded")) {
+        collapseLetter();
+      }
+
+      if (!envelopeIsOpen) return;
+
+      envelopeIsOpen = false;
+
+      envelope.classList.remove("is-open");
+
+      heartSeal.setAttribute("aria-expanded", "false");
+      heartSeal.setAttribute("aria-label", "Abrir o envelope");
+
+      envelopeHint.textContent = "Toque no coração para abrir";
+
+      reopenButton.classList.remove("is-visible");
+    }
+
+    // EVENTOS DO ENVELOPE.
+
+    heartSeal.addEventListener("click", openEnvelope);
+    reopenButton.addEventListener("click", closeEnvelope);
+    continueButton.addEventListener("click", expandLetter);
+    backButton.addEventListener("click", collapseLetter);
+
+    // ATUALIZAÇÃO DO CONTADOR.
+
     function updateCountdown() {
       const remaining = targetDate - Date.now();
 
-      // Quando a contagem termina.
       if (remaining <= 0) {
         daysElement.textContent = "00";
         hoursElement.textContent = "00";
@@ -559,7 +1322,8 @@
       secondsElement.textContent = pad(seconds);
     }
 
-    // Executa imediatamente e atualiza a cada segundo.
+    // EXECUTA IMEDIATAMENTE E ATUALIZA A CADA SEGUNDO.
+
     updateCountdown();
 
     countdownInterval = window.setInterval(
