@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a0710">
+
+  <title>Feliz Natal, Lari ❤️</title>
+
+  <style>
+    :root {
+      --background: #1a0710;
+      --wine: #4b1028;
+      --pink: #d88da5;
+      --gold: #e8c4a2;
+      --cream: #fff7f0;
+      --text: #f8e7df;
+
+      /* Identidade visual dos personagens */
+      --adm-color: #B86F87;
+      --narrator-color: #8B79A8;
+      --welton-color: #638F7D;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, #572037 0%, transparent 55%),
+        linear-gradient(145deg, #260914, var(--background) 65%);
+      color: var(--text);
+      font-family: Georgia, serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 18px;
+      position: relative;
+    }
+
+    /* Luzes decorativas */
+
+    .glow {
+      position: fixed;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: #c77a52;
+      filter: blur(110px);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .glow.left {
+      top: -100px;
+      left: -100px;
+    }
+
+    .glow.right {
+      bottom: -100px;
+      right: -100px;
+    }
+
+    /* Estrelas */
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      color: var(--gold);
+      opacity: 0.65;
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+
+    .star:nth-child(1) {
+      top: 12%;
+      left: 12%;
+      font-size: 19px;
+    }
+
+    .star:nth-child(2) {
+      top: 23%;
+      right: 15%;
+      font-size: 13px;
+      animation-delay: 1s;
+    }
+
+    .star:nth-child(3) {
+      bottom: 18%;
+      left: 18%;
+      font-size: 15px;
+      animation-delay: 0.5s;
+    }
+
+    .star:nth-child(4) {
+      bottom: 12%;
+      right: 12%;
+      font-size: 22px;
+      animation-delay: 1.5s;
+    }
+
+    .star:nth-child(5) {
+      top: 8%;
+      right: 35%;
+      font-size: 11px;
+      animation-delay: 2s;
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: 0.25;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 0.9;
+        transform: scale(1.15);
+      }
+    }
+
+    /* Neve */
+
+    .snow {
+      position: fixed;
+      top: -15px;
+      color: #fff1e8;
+      opacity: 0.65;
+      pointer-events: none;
+      animation: snowfall linear infinite;
+    }
+
+    @keyframes snowfall {
+      to {
+        transform: translateY(110vh) rotate(180deg);
+      }
+    }
+
+    /* Conteúdo */
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      position: relative;
+      z-index: 2;
+      animation: appear 1.2s ease both;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .top-decoration {
+      text-align: center;
+      margin-bottom: 22px;
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    /* Cartão */
+
+    .card {
+      background: linear-gradient(145deg, #fff8f1, #f5e5d9);
+      color: #62404a;
+      border: 1px solid rgba(232, 196, 162, 0.8);
+      border-radius: 17px;
+      padding: 55px 52px 45px;
+      text-align: center;
+      box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.4),
+        0 0 45px rgba(216, 141, 165, 0.09);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(143, 41, 77, 0.18);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .ornament {
+      font-size: 35px;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      color: #a66b79;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      color: #842b4b;
+      font-size: clamp(34px, 7vw, 51px);
+      font-weight: normal;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      display: block;
+      color: #b87868;
+      font-style: italic;
+      font-size: 0.88em;
+      margin-top: 5px;
+    }
+
+    .divider {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      color: #b87868;
+      margin: 27px 0;
+      font-size: 15px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      width: 55px;
+      height: 1px;
+      background: #d9b4a5;
+    }
+
+    /* Texto inicial */
+
+    .message {
+      font-size: 15px;
+      line-height: 2;
+      text-align: left;
+    }
+
+    .message p {
+      margin-bottom: 18px;
+    }
+
+    /* Diálogo do narrador */
+
+    .dialogue {
+      margin: 28px 0 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .dialogue-line {
+      padding: 15px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.8;
+      position: relative;
+    }
+
+    .dialogue-line.narrator {
+      background: rgba(166, 107, 121, 0.10);
+      border-left: 3px solid #b87868;
+      margin-right: 35px;
+    }
+
+    .dialogue-line.me {
+      background: rgba(135, 51, 78, 0.09);
+      border-right: 3px solid #87334e;
+      margin-left: 35px;
+      text-align: right;
+    }
+
+    .speaker {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    /* Cores dos personagens no primeiro diálogo */
+
+    .narrator .speaker {
+      color: var(--narrator-color);
+    }
+
+    .me .speaker {
+      color: var(--adm-color);
+    }
+
+    /* Nota sobre a criação do narrador */
+
+    .narrator-note {
+      margin: 25px 12px 30px;
+      padding: 17px 19px;
+      background: rgba(184, 120, 104, 0.10);
+      border: 1px dashed rgba(166, 107, 121, 0.45);
+      border-radius: 12px;
+      text-align: center;
+      color: #98717a;
+      font-size: 13px;
+      line-height: 1.9;
+      font-style: italic;
+    }
+
+    .narrator-note p + p {
+      margin-top: 10px;
+    }
+
+    .transition {
+      text-align: center;
+      color: #a66b79;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin: 34px 0 28px;
+    }
+
+    /* Minha mensagem */
+
+    .personal-message {
+      text-align: left;
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .personal-message p {
+      margin-bottom: 19px;
+    }
+
+    .personal-message .emphasis {
+      color: #87334e;
+      font-weight: bold;
+    }
+
+    .personal-title {
+      text-align: center;
+      color: #87334e;
+      font-size: 23px;
+      font-style: italic;
+      font-weight: normal;
+      margin-bottom: 25px;
+    }
+
+    .special-message {
+      text-align: center;
+      color: #87334e;
+      font-size: 17px;
+      line-height: 1.9;
+      font-weight: bold;
+      margin: 30px 0;
+      padding: 20px 12px;
+      border-top: 1px solid #d9b4a5;
+      border-bottom: 1px solid #d9b4a5;
+    }
+
+    /* Encerramento */
+
+    .closing {
+      margin-top: 30px;
+      color: #87334e;
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .signature {
+      margin-top: 12px;
+      color: #a66b79;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* Último diálogo */
+
+    .final-dialogue {
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(184, 120, 104, 0.35);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .final-dialogue p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #8e6670;
+      font-style: italic;
+    }
+
+    .final-dialogue strong {
+      color: #87334e;
+      font-style: normal;
+    }
+
+    /* Cores dos personagens no diálogo final */
+
+    .final-dialogue .speaker-narrator {
+      color: var(--narrator-color);
+    }
+
+    .final-dialogue .speaker-me {
+      color: var(--adm-color);
+    }
+
+    .final-dialogue .speaker-welton {
+      color: var(--welton-color);
+    }
+
+    .final-dialogue p:last-child {
+      text-align: center;
+      color: #87334e;
+      font-size: 19px;
+      margin-top: 8px;
+    }
+
+    /* Créditos */
+
+    .credits {
+      margin-top: 35px;
+      padding-top: 20px;
+      text-align: center;
+      color: #98717a;
+    }
+
+    .credits-divider {
+      margin-bottom: 23px;
+      color: #b87868;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .credits h3 {
+      color: #87334e;
+      font-size: 17px;
+      font-weight: normal;
+      margin-bottom: 15px;
+    }
+
+    .credits strong {
+      color: #87334e;
+      font-size: 16px;
+    }
+
+    .credits span {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .credits-thanks {
+      margin-top: 15px;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .bottom-decoration {
+      margin-top: 32px;
+      font-size: 23px;
+      letter-spacing: 9px;
+      color: #b87868;
+      text-align: center;
+    }
+
+    /* Envelope decorativo */
+
+    .envelope {
+      margin: 30px auto 0;
+      width: 75px;
+      height: 52px;
+      position: relative;
+      background: #792744;
+      border-radius: 5px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 37.5px solid transparent;
+      border-right: 37.5px solid transparent;
+      border-top: 30px solid #a94b68;
+    }
+
+    .envelope::after {
+      content: "✦";
+      position: absolute;
+      top: 19px;
+      left: 29px;
+      color: var(--gold);
+      font-size: 18px;
+      z-index: 2;
+    }
+
+    /* Botão */
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 22px;
+      border: 1px solid rgba(232, 196, 162, 0.6);
+      border-radius: 30px;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 13px;
+      transition: 0.3s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(232, 196, 162, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12px;
+      color: #c99baa;
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+
+    /* Celular */
+
+    @media (max-width: 600px) {
+      body {
+        padding: 25px 13px;
+        align-items: flex-start;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      .card {
+        padding: 43px 25px 35px;
+      }
+
+      .message,
+      .personal-message {
+        font-size: 14px;
+        line-height: 1.9;
+      }
+
+      .top-decoration {
+        font-size: 11px;
+        letter-spacing: 3px;
+      }
+
+      .dialogue-line {
+        font-size: 13px;
+        padding: 13px;
+      }
+
+      .dialogue-line.narrator {
+        margin-right: 15px;
+      }
+
+      .dialogue-line.me {
+        margin-left: 15px;
+      }
+
+      .personal-title {
+        font-size: 21px;
+      }
+
+      .special-message {
+        font-size: 15px;
+      }
+
+      .narrator-note {
+        margin-left: 2px;
+        margin-right: 2px;
+        padding: 15px;
+        font-size: 12px;
+      }
+
+      .credits {
+        padding-left: 5px;
+        padding-right: 5px;
+      }
+
+      .star:nth-child(1) { left: 5%; }
+      .star:nth-child(2) { right: 5%; }
+      .star:nth-child(3) { left: 7%; }
+      .star:nth-child(4) { right: 7%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="glow left"></div>
+  <div class="glow right"></div>
+
+  <div class="stars">
+    <span class="star">✦</span>
+    <span class="star">✧</span>
+    <span class="star">✦</span>
+    <span class="star">✧</span>
+    <span class="star">✦</span>
+  </div>
+
+  <main class="container">
+
+    <div class="top-decoration">
+      ✧ Uma pequena surpresa de Natal ✧
+    </div>
+
+    <section class="card">
+
+      <div class="ornament">🎄</div>
+
+      <div class="subtitle">Uma última página</div>
+
+      <h1>
+        Feliz Natal,
+        <span>Lari ♡</span>
+      </h1>
+
+      <div class="divider">✦</div>
+
+      <!-- Introdução -->
+
+      <div class="message">
+        <p>
+          E assim, nossa pequena história chega à sua última página.
+          Mas parece que alguém ainda não entendeu que chegou a hora de encerrar...
+        </p>
+      </div>
+
+      <!-- Conversa com o narrador -->
+
+      <div class="dialogue">
+
+        <div class="dialogue-line narrator">
+          <span class="speaker">Narrador</span>
+          Bom, chegamos ao final dessa história! E, como de costume,
+          cabe a mim dar as últimas palavras...
+        </div>
+
+        <div class="dialogue-line me">
+          <span class="speaker">Eu</span>
+          Ah não, você de novo? KKKKK. Sai daí, essa última parte é minha!
+        </div>
+
+        <div class="dialogue-line narrator">
+          <span class="speaker">Narrador</span>
+          Como assim minha? Eu estive presente durante a história inteira!
+          Acho justo que eu também tenha o direito de encerrá-la.
+        </div>
+
+        <div class="dialogue-line me">
+          <span class="speaker">Eu</span>
+          Meu querido, você já falou demais! Eu deixei você narrar tudo
+          até agora, então tenha a bondade de me passar a palavra.
+        </div>
+
+        <div class="dialogue-line narrator">
+          <span class="speaker">Narrador</span>
+          Nossa, que falta de consideração! Depois de todo o meu trabalho,
+          é assim que você me trata?
+        </div>
+
+        <div class="dialogue-line me">
+          <span class="speaker">Eu</span>
+          KAKAKAKAKAK. Não começa! Vai lá, pode descansar.
+          Dessa vez eu quero falar diretamente com ela.
+        </div>
+
+        <div class="dialogue-line narrator">
+          <span class="speaker">Narrador</span>
+          Humpf... tudo bem. Mas só porque eu estou deixando!
+        </div>
+
+        <div class="dialogue-line me">
+          <span class="speaker">Eu</span>
+          Aham, senta lá. KKKKK. Agora deixa comigo.
+        </div>
+
+      </div>
+
+      <!-- Participação do Welton -->
+
+      <div class="narrator-note">
+        <p>
+          E antes que você pergunte: não, esse narrador não surgiu
+          completamente da minha cabeça! KKKKK.
+        </p>
+
+        <p>
+          Meu amigo Welton também ajudou a criar essa figura e participou
+          da escrita de algumas partes. Então, se você achou ele convencido,
+          teimoso ou difícil de lidar... já sabe com quem reclamar 😎
+        </p>
+      </div>
+
+      <div class="transition">
+        ✦ ─── ♡ ─── ✦
+      </div>
+
+      <!-- Minha mensagem -->
+
+      <h2 class="personal-title">
+        Agora, falando sério... ❤️
+      </h2>
+
+      <div class="personal-message">
+
+        <p>
+          Lari, feliz Natal!
+        </p>
+
+        <p>
+          Eu queria aproveitar essa última página para te dizer
+          algumas coisas que talvez eu não consiga expressar tão
+          bem em uma conversa comum.
+        </p>
+
+        <p>
+          É engraçado pensar que, há pouco tempo, a gente era apenas
+          duas pessoas que nem imaginavam que acabariam se conhecendo.
+          E agora você se tornou alguém com quem eu gosto de compartilhar
+          meus dias, conversar sobre qualquer coisa, rir de qualquer
+          besteira e descobrir tantas coisas novas.
+        </p>
+
+        <p>
+          Talvez você nem imagine o quanto sua presença se tornou
+          importante para mim. Mas quero que saiba que cada conversa,
+          cada brincadeira e cada momento que compartilhamos tem um
+          significado muito especial.
+        </p>
+
+        <p>
+          Sou muito feliz por ter conhecido você. Não apenas pelas
+          coisas que temos em comum, mas principalmente por quem você é,
+          pelo seu jeito, pela sua personalidade e por essa facilidade
+          que você tem de tornar até os momentos mais simples especiais.
+        </p>
+
+        <p>
+          Neste Natal, desejo de verdade que você seja muito feliz,
+          que seu dia seja cheio de carinho e que nunca faltem motivos
+          para sorrir.
+        </p>
+
+        <p>
+          E, se pudesse escolher algo para os próximos capítulos dessa
+          história, seria continuar conhecendo você, descobrindo novos
+          lados seus e criando muitas outras lembranças juntos.
+        </p>
+
+        <p>
+          Eu não sei exatamente o que o futuro reserva para nós.
+          Ainda existem muitas páginas em branco, muitas coisas
+          para descobrir e momentos que nem imaginamos que vamos viver.
+        </p>
+
+      </div>
+
+      <div class="special-message">
+        Conhecer você foi uma das coisas mais bonitas e inesperadas
+        que aconteceram comigo neste ano. ❤️
+      </div>
+
+      <div class="personal-message">
+
+        <p class="emphasis">
+          Obrigado por ter aparecido naquela partida aleatória,
+          por todas as conversas, pelas risadas e, principalmente,
+          por ser você.
+        </p>
+
+      </div>
+
+      <div class="closing">
+        Feliz Natal, Lari. ❤️
+      </div>
+
+      <div class="signature">
+        Com carinho,<br>
+        gui, o guiado de deus pra te fazer feliz rs
+      </div>
+
+      <div class="transition">
+        ✦ ─── ♡ ─── ✦
+      </div>
+
+      <!-- Última conversa -->
+
+      <div class="final-dialogue">
+
+        <p>
+          <strong class="speaker-narrator">Narrador:</strong>
+          Bom... acho que agora podemos finalmente encerrar.
+        </p>
+
+        <p>
+          <strong class="speaker-me">Eu:</strong>
+          Pode colocar o "fim" aí.
+        </p>
+
+        <p>
+          <strong class="speaker-narrator">Narrador:</strong>
+          Fim?
+        </p>
+
+        <p>
+          <strong class="speaker-me">Eu:</strong>
+          Não, espera... melhor colocar "continua". KKKKK.
+        </p>
+
+        <p>
+          <strong class="speaker-narrator">Narrador:</strong>
+          Justo. Afinal, ainda temos uma história inteira pela frente.
+        </p>
+
+        <p>
+          <strong class="speaker-welton">Welton:</strong>
+          Nossa, tô me sentindo na vela aqui. Seu maldito!
+          Tem que arrumar uma namorada pra mim também!
+        </p>
+
+        <p>
+          <strong class="speaker-me">Eu:</strong>
+          KKKKKKKKKKK. Ué, você queria participar da história, não queria?
+        </p>
+
+        <p>
+          <strong class="speaker-welton">Welton:</strong>
+          Participar é uma coisa, ficar segurando vela é outra!
+          Depois de tudo que eu ajudei a escrever, mereço pelo menos uma namorada!
+        </p>
+
+        <p>
+          <strong class="speaker-narrator">Narrador:</strong>
+          Pela primeira vez, concordo com ele.
+        </p>
+
+        <p>
+          <strong class="speaker-me">Eu:</strong>
+          AH NÃO, ATÉ VOCÊ? KKKKKKK. Os dois contra mim agora?
+        </p>
+
+        <p>
+          <strong class="speaker-welton">Welton:</strong>
+          Exatamente. E não esquece dos meus créditos!
+        </p>
+
+        <p>
+          <strong class="speaker-me">Eu:</strong>
+          Tá bom, tá bom. Já pode ir procurar sua própria história. KKKKK.
+        </p>
+
+        <p>
+          <strong class="speaker-narrator">Narrador:</strong>
+          Parece que temos mais uma história para acompanhar...
+        </p>
+
+        <p>
+          <strong>Continua... ✨</strong>
+        </p>
+
+      </div>
+
+      <!-- Créditos especiais -->
+
+      <div class="credits">
+
+        <div class="credits-divider">
+          ✦ ─── ♡ ─── ✦
+        </div>
+
+        <h3>Créditos especiais</h3>
+
+        <p>
+          <strong>Welton, o Rato</strong>
+        </p>
+
+        <span>
+          Pela participação na criação do narrador,
+          colaboração na escrita e por topar tudo que eu falo KAKAKAKAKA
+        </span>
+
+        <p class="credits-thanks">
+          E, claro, obrigado por fazer parte dessa história!
+        </p>
+
+      </div>
+
+      <div class="bottom-decoration">
+        ✦ ♡ ✧
+      </div>
+
+    </section>
+
+    <div class="envelope"></div>
+
+    <div style="text-align: center;">
+      <a href="index.html" class="back-link">
+        Voltar à nossa história
+      </a>
+    </div>
+
+    <div class="footer">
+      Feito com carinho ❤️
+    </div>
+
+  </main>
+
+  <script>
+    // Neve suave e aleatória
+
+    for (let i = 0; i < 24; i++) {
+      const snow = document.createElement("div");
+
+      snow.className = "snow";
+      snow.textContent = Math.random() > 0.5 ? "•" : "❄";
+
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.fontSize = (8 + Math.random() * 10) + "px";
+      snow.style.animationDuration = (7 + Math.random() * 12) + "s";
+      snow.style.animationDelay = (-Math.random() * 15) + "s";
+
+      document.body.appendChild(snow);
+    }
+  </script>
+
+</body>
+</html>

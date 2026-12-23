@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1a0710" />
-  <title>Uma surpresa está chegando</title>
+  <title>Uma pequena história para você</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
 
   <style>
@@ -23,6 +23,7 @@
 
     body {
       min-height: 100vh;
+      min-height: 100svh;
       margin: 0;
       overflow: hidden;
       display: grid;
@@ -260,19 +261,23 @@
       pointer-events: none;
     }
 
-    body.is-transitioning {
-      animation: atmosphere-change 2s ease forwards;
+    /* A transição ilumina o fundo, sem aplicar filter ao body.
+       Isso preserva o position: fixed da carta em qualquer tela. */
+
+    .stars {
+      transition: filter 2s ease;
     }
 
-    @keyframes atmosphere-change {
-      0% { filter: brightness(1); }
-      50% { filter: brightness(1.35); }
-      100% { filter: brightness(1.1); }
+    body.is-transitioning .stars {
+      filter: brightness(1.45);
     }
 
     /* SEGUNDA TELA */
 
     .reveal-card {
+      --card-enter-scale: .82;
+      --card-peak-scale: 1.025;
+      --card-rest-scale: 1;
       width: min(100%, 590px);
       min-height: 430px;
       padding: 22px 18px;
@@ -290,19 +295,19 @@
     @keyframes card-arrival {
       0% {
         opacity: 0;
-        transform: translateY(45px) scale(.82);
+        transform: translateY(45px) scale(var(--card-enter-scale));
         filter: blur(12px);
       }
 
       65% {
         opacity: 1;
-        transform: translateY(-5px) scale(1.025);
+        transform: translateY(-5px) scale(var(--card-peak-scale));
         filter: blur(0);
       }
 
       100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0) scale(var(--card-rest-scale));
       }
     }
 
@@ -388,14 +393,9 @@
       overflow: hidden;
       transform: translateY(0);
       transition:
-        top .78s cubic-bezier(.2,.8,.2,1),
-        left .78s cubic-bezier(.2,.8,.2,1),
-        width .78s cubic-bezier(.2,.8,.2,1),
-        height .78s cubic-bezier(.2,.8,.2,1),
-        padding .65s ease,
-        border-radius .65s ease,
-        transform .78s cubic-bezier(.2,.8,.2,1),
-        box-shadow .9s ease;
+        transform 1.35s cubic-bezier(.2,.8,.2,1),
+        height 1.2s ease,
+        box-shadow 1s ease;
     }
 
     .letter-content {
@@ -709,7 +709,9 @@
       }
 
       .reveal-card {
-        transform: scale(.88);
+        --card-enter-scale: .72;
+        --card-peak-scale: .9;
+        --card-rest-scale: .88;
       }
     }
 
@@ -779,32 +781,29 @@
       font-weight: 700;
     }
 
-    /*
-      A carta expandida é movida para o body pelo JavaScript.
-      Assim, ela escapa dos elementos animados do envelope e fica
-      centralizada na tela inteira, sem deslocamentos laterais.
-    */
     .letter.is-expanded {
       position: fixed;
       top: 50%;
       left: 50%;
       z-index: 10000;
-      width: min(88vw, 720px);
-      height: min(84vh, 860px);
-      max-height: calc(100vh - 32px);
-      max-height: calc(100dvh - 32px);
+      width: min(88vw, 680px);
+      height: min(82vh, 820px);
+      max-height: 82vh;
+      height: min(82dvh, 820px);
+      max-height: 82dvh;
       padding: clamp(22px, 4vw, 42px);
-      overflow-x: hidden;
       overflow-y: auto;
       overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      border: 1px solid rgba(143, 41, 77, .12);
-      border-radius: 14px;
+      border-radius: 12px;
       transform: translate(-50%, -50%);
       box-shadow: 0 0 0 100vmax rgba(18, 3, 11, .78),
                   0 25px 90px rgba(0, 0, 0, .48);
       scrollbar-width: thin;
       scrollbar-color: #c58a9e transparent;
+    }
+
+    body.letter-is-open {
+      overflow: hidden;
     }
 
     .letter.is-expanded .letter-content {
@@ -824,57 +823,547 @@
       animation: full-letter-appear .75s ease both;
     }
 
+    .envelope-scene:has(.letter.is-expanded) {
+      perspective: none;
+      z-index: 1000;
+    }
+
     @keyframes full-letter-appear {
       from { opacity: 0; transform: translateY(15px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 520px) {
       .letter.is-expanded {
         width: 92vw;
-        height: min(86dvh, 900px);
-        max-height: calc(100dvh - 24px);
-        padding: 23px 19px calc(24px + env(safe-area-inset-bottom));
-        border-radius: 12px;
-      }
-
-      .letter-full-content h2 {
-        margin-bottom: 19px;
-        font-size: 1.5rem;
-      }
-
-      .letter-full-content h3 {
-        margin-top: 24px;
-        font-size: 1.08rem;
+        height: 84vh;
+        max-height: 84vh;
+        height: 84dvh;
+        max-height: 84dvh;
+        padding: 22px 19px;
       }
 
       .letter-full-content p {
-        font-size: .91rem;
-        line-height: 1.78;
-      }
-
-      .back-button {
-        min-height: 42px;
-        padding: 10px 18px;
+        font-size: .9rem;
+        line-height: 1.75;
       }
     }
 
-    @media (max-width: 380px) {
-      .letter.is-expanded {
-        width: 94vw;
-        padding-left: 16px;
-        padding-right: 16px;
+    /* CAMADA NARRATIVA: INTRODUÇÃO ANTES DO ENVELOPE */
+
+    .story-intro {
+      width: min(100%, 560px);
+      padding: clamp(26px, 5vw, 46px);
+      text-align: center;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .story-intro.is-leaving {
+      opacity: 0;
+      transform: translateY(-14px) scale(.98);
+      pointer-events: none;
+    }
+
+    .story-intro .intro-mark {
+      display: block;
+      margin-bottom: 20px;
+      color: var(--gold);
+      font-size: 1.4rem;
+      letter-spacing: .55em;
+      animation: intro-glow 3s ease-in-out infinite;
+    }
+
+    .story-intro h2 {
+      margin: 0 auto 15px;
+      color: var(--white);
+      font: 400 clamp(1.65rem, 5vw, 2.5rem)/1.3 Georgia, serif;
+      text-wrap: balance;
+    }
+
+    .story-intro p {
+      max-width: 390px;
+      margin: 0 auto 26px;
+      color: rgba(255,250,255,.72);
+      font: .96rem/1.8 Georgia, serif;
+    }
+
+    .begin-story-button {
+      padding: 12px 22px;
+      border: 1px solid rgba(232,196,162,.55);
+      border-radius: 30px;
+      color: #fff7f4;
+      background: linear-gradient(135deg, #a34463, #76213f);
+      box-shadow: 0 8px 28px rgba(0,0,0,.2), 0 0 24px rgba(232,168,184,.12);
+      font: 600 .84rem Arial, sans-serif;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .begin-story-button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    .begin-story-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,.28), 0 0 28px rgba(232,168,184,.22);
+    }
+
+    .envelope-experience {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      animation: full-letter-appear .9s ease both;
+    }
+
+    .envelope-experience.is-visible {
+      display: flex;
+    }
+
+    @keyframes intro-glow {
+      0%, 100% { opacity: .65; text-shadow: 0 0 8px rgba(232,196,162,.1); }
+      50% { opacity: 1; text-shadow: 0 0 20px rgba(232,196,162,.55); }
+    }
+
+    /* MARCO ESPECIAL DOS 16 DIAS */
+
+    .sixteen-days {
+      position: relative;
+      margin: 22px 0 24px;
+      padding: 20px 18px 17px;
+      border: 1px solid rgba(143,41,77,.24);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(143,41,77,.09), rgba(232,196,162,.16));
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .sixteen-days::before,
+    .sixteen-days::after {
+      content: "✦";
+      position: absolute;
+      top: 12px;
+      color: #b46a80;
+      font-size: .9rem;
+      animation: milestone-twinkle 2.8s ease-in-out infinite;
+    }
+
+    .sixteen-days::before {
+      left: 15px;
+    }
+
+    .sixteen-days::after {
+      right: 15px;
+      animation-delay: 1.2s;
+    }
+
+    .sixteen-days .milestone-number {
+      display: block;
+      margin: 2px 0 5px;
+      color: #8f294d;
+      font: 400 clamp(2.5rem, 9vw, 3.5rem)/1 Georgia, serif;
+    }
+
+    .sixteen-days .milestone-caption {
+      display: block;
+      color: #8f294d;
+      font: 700 .68rem Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .sixteen-days p {
+      margin: 12px 0 0;
+    }
+
+    @keyframes milestone-twinkle {
+      0%, 100% {
+        opacity: .35;
+        transform: scale(.85) rotate(0);
       }
 
-      .letter-full-content p {
-        font-size: .88rem;
+      50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(18deg);
+      }
+    }
+
+    /* PEQUENAS PAUSAS VISUAIS ENTRE CAPÍTULOS */
+
+    .chapter-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 27px 0;
+      color: #b46a80;
+      font-size: .85rem;
+      letter-spacing: .3em;
+    }
+
+    .chapter-divider::before,
+    .chapter-divider::after {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(143,41,77,.42));
+    }
+
+    .chapter-divider::after {
+      transform: rotate(180deg);
+    }
+
+    /* ÚLTIMO MOMENTO DA CARTA */
+
+    .memory-ending {
+      position: relative;
+      margin: 30px -5px 18px;
+      padding: 28px 18px 25px;
+      border-radius: 12px;
+      background: radial-gradient(ellipse at center, rgba(143,41,77,.13), transparent 72%);
+      text-align: center;
+    }
+
+    .memory-ending .ending-stars {
+      display: block;
+      margin-bottom: 15px;
+      color: #a34b69;
+      letter-spacing: .65em;
+      animation: intro-glow 3.5s ease-in-out infinite;
+    }
+
+    .memory-ending .story-ending {
+      margin: 0 0 13px;
+      color: #782b49;
+      font: italic 1.25rem Georgia, serif;
+    }
+
+    .memory-ending p {
+      max-width: 390px;
+      margin: 0 auto;
+      color: #684454;
+      font: .9rem/1.8 Georgia, serif;
+    }
+
+    @media (max-width: 520px) {
+      .story-intro {
+        padding: 24px 14px;
+      }
+
+      .sixteen-days {
+        padding: 18px 13px 15px;
+      }
+
+      .chapter-divider {
+        margin: 22px 0;
+      }
+
+      .memory-ending {
+        margin-inline: -2px;
+        padding-inline: 10px;
+      }
+    }
+
+    /* CONVITE NATALINO NO FINAL DA CARTA */
+
+    .christmas-invitation {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+
+      margin: 28px 0 22px;
+      padding: 30px 20px 27px;
+
+      border: 1px solid rgba(232, 196, 162, .35);
+      border-radius: 17px;
+
+      background:
+        radial-gradient(
+          circle at 50% 0%,
+          rgba(232, 196, 162, .15),
+          transparent 65%
+        ),
+        linear-gradient(
+          145deg,
+          rgba(82, 24, 43, .96),
+          rgba(37, 9, 23, .98)
+        );
+
+      box-shadow:
+        0 12px 35px rgba(0, 0, 0, .15),
+        inset 0 1px rgba(255, 255, 255, .07);
+
+      text-align: center;
+    }
+
+    /* NEVE */
+
+    .christmas-snow {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .christmas-snow span {
+      position: absolute;
+      top: -25px;
+      color: rgba(255, 255, 255, .8);
+      font-size: 14px;
+      opacity: 0;
+      animation: christmas-fall linear infinite;
+    }
+
+    .christmas-snow span:nth-child(1) {
+      left: 8%;
+      animation-duration: 5s;
+      animation-delay: -2s;
+    }
+
+    .christmas-snow span:nth-child(2) {
+      left: 25%;
+      font-size: 10px;
+      animation-duration: 6s;
+      animation-delay: -4s;
+    }
+
+    .christmas-snow span:nth-child(3) {
+      left: 43%;
+      animation-duration: 5.5s;
+      animation-delay: -1s;
+    }
+
+    .christmas-snow span:nth-child(4) {
+      left: 63%;
+      font-size: 11px;
+      animation-duration: 7s;
+      animation-delay: -3s;
+    }
+
+    .christmas-snow span:nth-child(5) {
+      left: 82%;
+      animation-duration: 5.8s;
+      animation-delay: -4.5s;
+    }
+
+    .christmas-snow span:nth-child(6) {
+      left: 94%;
+      font-size: 10px;
+      animation-duration: 6.5s;
+      animation-delay: -1.5s;
+    }
+
+    @keyframes christmas-fall {
+      0% {
+        transform: translate3d(0, -10px, 0) rotate(0);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: .8;
+      }
+
+      85% {
+        opacity: .65;
+      }
+
+      100% {
+        transform: translate3d(18px, 210px, 0) rotate(240deg);
+        opacity: 0;
+      }
+    }
+
+    /* LUZES NATALINAS */
+
+    .christmas-lights {
+      position: relative;
+      z-index: 2;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 17px;
+
+      margin-bottom: 19px;
+    }
+
+    .christmas-lights span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: christmas-glow 2s ease-in-out infinite alternate;
+    }
+
+    .christmas-lights span:nth-child(1) {
+      background: #d58b9d;
+      box-shadow: 0 0 12px #d58b9d;
+    }
+
+    .christmas-lights span:nth-child(2) {
+      background: #e8c4a2;
+      box-shadow: 0 0 12px #e8c4a2;
+      animation-delay: .5s;
+    }
+
+    .christmas-lights span:nth-child(3) {
+      background: #91aa88;
+      box-shadow: 0 0 12px #91aa88;
+      animation-delay: 1s;
+    }
+
+    .christmas-lights span:nth-child(4) {
+      background: #d58b9d;
+      box-shadow: 0 0 12px #d58b9d;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes christmas-glow {
+      from {
+        opacity: .45;
+        transform: scale(.85);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    /* CONTEÚDO DO CONVITE */
+
+    .christmas-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .christmas-label {
+      display: block;
+      margin-bottom: 12px;
+
+      color: var(--gold);
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .christmas-invitation h3 {
+      margin: 0 0 12px;
+
+      color: #fff7f0;
+      font: 400 clamp(1.45rem, 4vw, 1.85rem)/1.35 Georgia, serif;
+    }
+
+    .christmas-invitation p {
+      max-width: 390px;
+      margin: 0 auto 22px;
+
+      color: rgba(255, 247, 244, .75);
+      font: .9rem/1.8 Georgia, serif;
+    }
+
+    /* BOTÃO FINAL */
+
+    .christmas-button {
+      position: relative;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+
+      min-height: 48px;
+      padding: 13px 23px;
+
+      border: 1px solid rgba(232, 196, 162, .65);
+      border-radius: 30px;
+
+      color: #fffaf4;
+
+      background: linear-gradient(
+        135deg,
+        #9b3c5d,
+        #70213e
+      );
+
+      box-shadow:
+        0 6px 22px rgba(0, 0, 0, .22),
+        0 0 18px rgba(232, 196, 162, .13);
+
+      font: 600 .82rem Arial, sans-serif;
+      letter-spacing: .035em;
+
+      text-decoration: none;
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+
+      animation: christmas-button-glow 3s ease-in-out infinite;
+    }
+
+    .christmas-button:hover {
+      transform: translateY(-3px);
+
+      background: linear-gradient(
+        135deg,
+        #ae4d70,
+        #812849
+      );
+
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, .3),
+        0 0 25px rgba(232, 196, 162, .3);
+    }
+
+    .christmas-button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    .christmas-button span {
+      font-size: 1.05rem;
+    }
+
+    @keyframes christmas-button-glow {
+      0%, 100% {
+        box-shadow:
+          0 6px 22px rgba(0, 0, 0, .22),
+          0 0 12px rgba(232, 196, 162, .1);
+      }
+
+      50% {
+        box-shadow:
+          0 6px 22px rgba(0, 0, 0, .22),
+          0 0 23px rgba(232, 196, 162, .28);
+      }
+    }
+
+    /* RESPONSIVIDADE DO CONVITE */
+
+    @media (max-width: 520px) {
+      .christmas-invitation {
+        padding: 27px 15px 24px;
+      }
+
+      .christmas-button {
+        width: 100%;
+        max-width: 280px;
       }
     }
 
     /* ACESSIBILIDADE */
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
@@ -963,168 +1452,513 @@
 
       <div class="reveal-card">
 
-        <p class="envelope-heading">Chegou o momento</p>
+        <div class="story-intro" id="storyIntro">
+          <span class="intro-mark" aria-hidden="true">✦ ✧ ✦</span>
 
-        <p class="envelope-description">
-          Algumas palavras merecem ser abertas com calma.
-        </p>
+          <h2>Algumas histórias começam nos lugares mais inesperados...</h2>
 
-        <div class="envelope-scene">
+          <p>
+            Às vezes, um encontro aparentemente comum acaba se transformando
+            em uma lembrança especial.
+          </p>
 
-          <div class="envelope" id="envelope">
+          <button
+            class="begin-story-button"
+            id="beginStoryButton"
+            type="button"
+          >
+            Descobrir essa história <span aria-hidden="true">♡</span>
+          </button>
+        </div>
 
-            <div class="envelope-shadow"></div>
+        <div class="envelope-experience" id="envelopeExperience">
 
-            <div class="envelope-back"></div>
+          <p class="envelope-heading">Chegou o momento</p>
 
-            <!-- CARTA -->
+          <p class="envelope-description">
+            Algumas palavras merecem ser abertas com calma.
+          </p>
 
-            <article class="letter" id="letter">
+          <div class="envelope-scene">
 
-              <div class="letter-content">
-                <div class="letter-intro">
-                  <h2>Para você... ♡</h2>
-                  <p>
-                    Era uma vez duas pessoas que, em um dia qualquer,
-                    acabaram se encontrando sem nem planejar...
-                  </p>
-                  <button class="continue-button" id="continueButton" type="button">
-                    Continuar <span aria-hidden="true">♡</span>
-                  </button>
-                </div>
+            <div class="envelope" id="envelope">
 
-                <div class="letter-full-content" id="fullLetterContent">
-                  <h2>Uma pequena história... ♡</h2>
+              <div class="envelope-shadow"></div>
 
-                  <h3>Era uma vez...</h3>
-                  <p>
-                    Era uma vez duas pessoas que, em um dia qualquer, acabaram se encontrando sem nem planejar.
-                    Engraçado pensar que, naquele dia, nenhuma das duas estava realmente planejando jogar.
-                    Mas, de alguma forma, as coisas aconteceram. Talvez tenha sido apenas uma coincidência.
-                    Talvez o universo tenha resolvido escrever uma pequena parte dessa história.
-                    E foi assim que começou algo que nenhum dos dois estava esperando...
-                  </p>
+              <div class="envelope-back"></div>
 
-                  <h3>E assim, a história continuou...</h3>
-                  <p>
-                    E olha só, parabéns aos dois! No dia em que esta carta está sendo lida, fazem exatamente
-                    16 dias desde que seus caminhos se cruzaram. 🎉
-                  </p>
-                  <p>
-                    Dezesseis dias! Pode parecer pouco, e talvez realmente seja. Afinal, ainda há muito para
-                    descobrir sobre o outro. Mas não se enganem, porque nesse tempinho já aconteceu bastante coisa!
-                  </p>
-                  <p>
-                    Eles se conheceram, descobriram várias coisas um sobre o outro e compartilharam conversas
-                    de todos os tipos: profundas, leves, inesperadas e até algumas que talvez seja melhor não
-                    contar por aqui... 🤭
-                  </p>
-                  <p>
-                    Entre brincadeiras, provocações, risadas e assuntos que surgiam do nada, foram conhecendo
-                    diferentes lados um do outro.
-                  </p>
-                  <p>
-                    E talvez seja justamente isso que torne tudo tão bom: poder conversar sobre praticamente
-                    qualquer coisa, rir de qualquer besteira e, quando menos esperarem, acabar em uma conversa
-                    daquelas que fazem o tempo passar sem perceber.
-                  </p>
-                  <p>
-                    Afinal, não são apenas os grandes acontecimentos que tornam uma história especial.
-                    Às vezes, são os pequenos momentos, a liberdade de ser quem se é e a companhia de alguém
-                    que fazem toda a diferença.
-                  </p>
-                  <p>E, para esses dois, ainda existem muitas páginas em branco. ❤️</p>
+              <!-- CARTA -->
 
-                  <h3>E havia algo que talvez ele ainda não tivesse percebido...</h3>
-                  <p>
-                    Mas, para entender por que aquela pessoa se tornou tão especial, talvez fosse necessário
-                    voltar um pouquinho no tempo.
-                  </p>
-                  <p>
-                    Antes daquele encontro, ele vinha de uma fase um tanto complicada. Mesmo estando bem consigo
-                    mesmo, havia momentos em que sentia falta de ter alguém com quem conversar de verdade.
-                    Não era por falta de amigos, muito pelo contrário. Era apenas que, naquela época, já não
-                    sentia tanta vontade de compartilhar seus dias com as pessoas de sempre.
-                  </p>
-                  <p>
-                    Até que, em um dia completamente comum, em um jogo quadrado chamado <em>Desastres Naturais</em>,
-                    apareceu alguém que mudaria um pouquinho a forma como seus dias aconteciam. KAKAKA.
-                  </p>
-                  <p>
-                    E o mais interessante é que não foi algo instantâneo. Aos poucos, ele foi conhecendo aquela
-                    garota, descobrindo sua personalidade, seu jeito de conversar, suas brincadeiras e tantas
-                    outras pequenas coisas que a tornavam única aos olhos dele.
-                  </p>
-                  <p>Sem perceber, começou a gostar cada vez mais da companhia dela.</p>
-                  <p>
-                    E talvez ela nem imagine o quanto isso significa. Porque, às vezes, alguém chega sem fazer
-                    grandes promessas, sem anunciar que vai se tornar importante. Simplesmente aparece, conversa,
-                    compartilha momentos e, quando percebemos, já ocupa um lugar muito querido na nossa vida.
-                  </p>
-                  <p>E foi assim que ela se tornou alguém muito especial para ele. ❤️</p>
+              <article class="letter" id="letter">
 
-                  <h3>E quanto ao resto dessa história...</h3>
-                  <p>Bem, isso ainda ninguém sabe.</p>
-                  <p>
-                    Talvez venham novas conversas, novas brincadeiras, descobertas inesperadas e muitos outros
-                    momentos que, por enquanto, nem existem na imaginação desses dois.
-                  </p>
-                  <p>
-                    Mas, se há algo que essa pequena história já ensinou, é que algumas pessoas tornam nossos
-                    dias mais especiais simplesmente por fazerem parte deles.
-                  </p>
-                  <p>
-                    E, para ele, conhecer aquela garota foi uma dessas coisas boas que acontecem sem aviso.
-                  </p>
-                  <p>Então, Lari, se existe uma mensagem que ele gostaria que você levasse desta carta, é simplesmente esta:</p>
-                  <p><strong>Obrigado por ter aparecido naquela partida aleatória. Obrigado por ser quem você é e por tornar esses dias tão especiais. ❤️</strong></p>
-                  <p>E que venham muitas outras páginas, porque essa história ainda tem muito para contar.</p>
-                  <p class="story-ending">Fim... por enquanto. ♡</p>
-                  <div style="text-align:center">
-                    <button class="back-button" id="backButton" type="button">Voltar ao envelope</button>
+                <div class="letter-content">
+
+                  <div class="letter-intro">
+                    <h2>Para você... ♡</h2>
+
+                    <p>
+                      Existem encontros que acontecem tão naturalmente que,
+                      no começo, nem imaginamos que um dia terão tanto
+                      significado. Esta é uma pequena lembrança de como
+                      tudo começou...
+                    </p>
+
+                    <button
+                      class="continue-button"
+                      id="continueButton"
+                      type="button"
+                    >
+                      Continuar <span aria-hidden="true">♡</span>
+                    </button>
                   </div>
+
+                  <div class="letter-full-content" id="fullLetterContent">
+
+                    <h2 id="fullLetterHeading" tabindex="-1">
+                      Uma pequena história... ♡
+                    </h2>
+
+                    <h3>Era uma vez...</h3>
+
+                    <p>
+                      Bom, por onde começamos? Ah, claro! Toda história precisa
+                      de um começo. E essa aqui, olha... começou de um jeito
+                      bem inesperado.
+                    </p>
+
+                    <p>
+                      Era uma vez duas pessoas que, em um dia qualquer,
+                      acabaram se encontrando em uma partida de um jogo
+                      chamado <em>Desastres Naturais</em>.
+                    </p>
+
+                    <p>
+                      E sabe o que é mais engraçado? Nenhuma das duas estava
+                      realmente planejando jogar naquele dia. Mas, por algum
+                      motivo, acabaram na mesma partida.
+                    </p>
+
+                    <p>
+                      Agora, Lari, imagina só: você entra em um jogo qualquer,
+                      vai cuidar da sua vida e, de repente, acaba fazendo parte
+                      de uma história que nem sabia que estava começando.
+                      KAKAKAKA.
+                    </p>
+
+                    <p>Pois é. Foi basicamente isso.</p>
+
+                    <p>
+                      Naquele momento, era apenas mais um jogo, mais um dia
+                      comum. Nenhum dos dois imaginava que aquele encontro
+                      acabaria se tornando algo digno de ser lembrado.
+                    </p>
+
+                    <p>
+                      E olha, eu sei que parece uma introdução simples,
+                      mas segura um pouquinho. Nem toda história começa
+                      com fogos de artifício. Algumas começam com duas
+                      pessoas tentando sobreviver a desastres virtuais.
+                    </p>
+
+                    <p>Enfim, foi assim que tudo começou...</p>
+
+                    <div class="chapter-divider" aria-hidden="true">
+                      ✧ ♡ ✧
+                    </div>
+
+                    <h3>E assim, a história continuou...</h3>
+
+                    <div
+                      class="sixteen-days"
+                      aria-label="16 dias desde que se conheceram"
+                    >
+                      <span class="milestone-number">16</span>
+
+                      <span class="milestone-caption">
+                        dias desde aquele encontro
+                      </span>
+
+                      <p>
+                        OPA! Antes de continuar, temos um pequeno
+                        acontecimento importante!
+                      </p>
+
+                      <p><strong>PARABÉNS AOS DOIS! 🎉</strong></p>
+
+                      <p>
+                        No dia em que esta carta está sendo lida, fazem
+                        exatamente 16 dias desde que seus caminhos
+                        se cruzaram.
+                      </p>
+                    </div>
+
+                    <p>
+                      DEZESSEIS DIAS! Rapaz, o tempo passa, hein? KAKAKAKA.
+                    </p>
+
+                    <p>
+                      Pode parecer pouco, e realmente ainda é pouco tempo
+                      para conhecer alguém por completo. Mas, pelo que
+                      estou vendo aqui, vocês aproveitaram bem esses dias!
+                    </p>
+
+                    <p>
+                      Nesse período, descobriram várias coisas um sobre
+                      o outro e compartilharam conversas de todos os tipos:
+                      profundas, leves, inesperadas e até algumas que,
+                      por motivos de segurança, não serão registradas
+                      nesta carta... 🤭
+                    </p>
+
+                    <p>
+                      Teve brincadeira, provocação, risada e aqueles assuntos
+                      que começam de um jeito e terminam em outro completamente
+                      diferente.
+                    </p>
+
+                    <p>
+                      Aliás, tenho uma pergunta: como vocês conseguem sair
+                      de uma conversa completamente normal para um assunto
+                      que ninguém imaginaria cinco minutos antes? KAKAKAKA.
+                    </p>
+
+                    <p>Mas sabe o que acho interessante?</p>
+
+                    <p>
+                      É que não parece existir aquela necessidade de escolher
+                      sobre o que conversar. Uma hora estão falando de algo
+                      sério, na outra estão rindo de alguma besteira.
+                      E, quando percebem, já se passou um bom tempo.
+                    </p>
+
+                    <p>E isso é muito legal, de verdade.</p>
+
+                    <p>
+                      Porque conhecer alguém não é apenas descobrir seus
+                      gostos ou saber o que essa pessoa gosta de fazer.
+                      É perceber seu jeito, suas manias, seu humor, a maneira
+                      como enxerga as coisas e até aqueles pequenos detalhes
+                      que aparecem durante uma conversa.
+                    </p>
+
+                    <p>Aos poucos, foram conhecendo diferentes lados um do outro.</p>
+
+                    <p>
+                      E talvez seja justamente essa liberdade de conversar
+                      sobre praticamente qualquer coisa que tenha tornado
+                      esses dias tão bons.
+                    </p>
+
+                    <p>
+                      Sinceramente, vendo esses dois, até dá vontade de
+                      encontrar alguém para viver uma relação assim também.
+                      Uma conexão leve, com conversas boas, risadas, parceria
+                      e aquela liberdade de poder ser quem você realmente é.
+                    </p>
+
+                    <p>
+                      Mas calma! Não vou transformar a história deles no
+                      meu perfil de relacionamento. KAKAKAKA. Vamos voltar
+                      aos protagonistas.
+                    </p>
+
+                    <p>
+                      Afinal, esses primeiros dias já guardam boas lembranças.
+                      E ainda existe bastante coisa para descobrir. ❤️
+                    </p>
+
+                    <div class="chapter-divider" aria-hidden="true">
+                      ✧ ♡ ✧
+                    </div>
+
+                    <h3>Agora, deixa eu voltar um pouquinho no tempo...</h3>
+
+                    <p>
+                      Existe uma parte dessa história que merece um pouco
+                      mais de atenção.
+                    </p>
+
+                    <p>
+                      Antes daquele encontro, ele vinha de uma fase um tanto
+                      complicada. Mesmo estando bem consigo mesmo, havia
+                      momentos em que sentia falta de ter alguém com quem
+                      conversar de verdade.
+                    </p>
+
+                    <p>
+                      E não, não era por falta de amigos. Muito pelo contrário.
+                      Era apenas que, naquela época, já não sentia tanta
+                      vontade de compartilhar seus dias com as pessoas
+                      de sempre.
+                    </p>
+
+                    <p>
+                      A vida continuava, os dias passavam, ele tinha seus
+                      planos e suas coisas para fazer. Mas, às vezes,
+                      fazia falta encontrar alguém com quem pudesse
+                      simplesmente conversar.
+                    </p>
+
+                    <p>Até que apareceu aquela garota.</p>
+
+                    <p>
+                      Sim, no mesmo jogo quadrado de antes! KAKAKAKA.
+                      Quem diria que Desastres Naturais teria tanta
+                      importância nessa história?
+                    </p>
+
+                    <p>
+                      Mas não pense que tudo aconteceu de uma hora para outra.
+                      Não foi assim que as coisas funcionaram.
+                    </p>
+
+                    <p>
+                      Aos poucos, ele foi conhecendo aquela garota.
+                      Descobrindo sua personalidade, seu jeito de conversar,
+                      suas brincadeiras, seu humor e tantas outras pequenas
+                      características que, juntas, faziam dela alguém
+                      diferente aos olhos dele.
+                    </p>
+
+                    <p>E foi percebendo uma coisa: ele gostava da companhia dela.</p>
+
+                    <p>
+                      Não era apenas sobre ter alguém para conversar.
+                      Era sobre gostar de quem estava do outro lado da tela.
+                      Sobre encontrar alguém com quem pudesse brincar,
+                      falar besteiras, compartilhar pensamentos e também
+                      ter conversas mais profundas sem precisar escolher
+                      entre um lado ou outro.
+                    </p>
+
+                    <p>
+                      E talvez você esteja pensando:
+                      "Tá, narrador, mas o que isso tem de tão especial?"
+                    </p>
+
+                    <p>Bom, é justamente aí que está a questão.</p>
+
+                    <p>
+                      Às vezes, alguém chega sem fazer grandes promessas,
+                      sem anunciar que vai se tornar importante.
+                      Simplesmente aparece, conversa, compartilha momentos
+                      e, quando percebemos, já ocupa um lugar muito querido
+                      na nossa vida.
+                    </p>
+
+                    <p>
+                      Ela não precisou fazer nada extraordinário para se
+                      tornar especial. Foi sendo ela mesma, com seu jeito,
+                      sua personalidade e todas aquelas pequenas características
+                      que ele foi descobrindo aos poucos.
+                    </p>
+
+                    <p>
+                      E, Lari, talvez você nem imagine o quanto algumas dessas
+                      pequenas coisas significaram para ele.
+                    </p>
+
+                    <p>
+                      Porque, no fim das contas, ele não começou a gostar
+                      apenas da ideia de ter alguém por perto. Começou a
+                      gostar de você, da pessoa que foi conhecendo durante
+                      esses dias.
+                    </p>
+
+                    <p>E acho que isso merece ser dito.</p>
+
+                    <p>
+                      <strong>
+                        Você se tornou alguém muito especial para ele
+                        simplesmente sendo você mesma. ❤️
+                      </strong>
+                    </p>
+
+                    <div class="chapter-divider" aria-hidden="true">
+                      ✧ ♡ ✧
+                    </div>
+
+                    <h3>E quanto ao resto dessa história...</h3>
+
+                    <p>
+                      Bom, chegamos àquela parte em que normalmente o narrador
+                      revela o que vai acontecer no futuro...
+                    </p>
+
+                    <p>...</p>
+
+                    <p>É. Não vai rolar.</p>
+
+                    <p>
+                      Eu não faço a menor ideia do que vem pela frente!
+                      KAKAKAKA.
+                    </p>
+
+                    <p>
+                      Talvez venham novas conversas, novas brincadeiras,
+                      descobertas inesperadas e muitos outros momentos.
+                      Talvez apareçam histórias que hoje nenhum dos dois
+                      conseguiria imaginar.
+                    </p>
+
+                    <p>E está tudo bem não saber.</p>
+
+                    <p>
+                      Afinal, a história ainda está acontecendo.
+                      Não existe necessidade de pular capítulos ou
+                      descobrir o final antes da hora.
+                    </p>
+
+                    <p>
+                      Mas, se há algo que essa pequena história já ensinou,
+                      é que algumas pessoas tornam nossos dias mais especiais
+                      simplesmente por fazerem parte deles.
+                    </p>
+
+                    <p>
+                      E, para ele, conhecer aquela garota foi uma dessas
+                      coisas boas que acontecem sem aviso.
+                    </p>
+
+                    <p>
+                      Então, Lari, antes de encerrar essa pequena história,
+                      ele gostaria de deixar uma mensagem:
+                    </p>
+
+                    <p>
+                      <strong>
+                        Obrigado por ter aparecido naquela partida aleatória.
+                        Obrigado pelas conversas, pelas risadas, pelas
+                        brincadeiras e, principalmente, por ser quem você é.
+                        Você tornou esses dias mais especiais simplesmente
+                        sendo você mesma. ❤️
+                      </strong>
+                    </p>
+
+                    <p>
+                      E que venham muitas outras páginas, porque, pelo visto,
+                      ainda temos bastante coisa para contar.
+                    </p>
+
+                    <div class="memory-ending">
+                      <span class="ending-stars" aria-hidden="true">
+                        ✦ ✧ ✦
+                      </span>
+
+                      <p class="story-ending">Fim... por enquanto. ♡</p>
+
+                      <p>
+                        E você, Lari, agora também tem essa pequena lembrança
+                        de como tudo começou. Guarde com carinho. Afinal,
+                        até as histórias mais inesperadas merecem ser lembradas.
+                      </p>
+                    </div>
+
+                    <!-- CONVITE NATALINO -->
+
+                    <section class="christmas-invitation">
+
+                      <div class="christmas-snow" aria-hidden="true">
+                        <span>❄</span>
+                        <span>✧</span>
+                        <span>❄</span>
+                        <span>✧</span>
+                        <span>❄</span>
+                        <span>✧</span>
+                      </div>
+
+                      <div class="christmas-content">
+
+                        <div class="christmas-lights" aria-hidden="true">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                        </div>
+
+                        <span class="christmas-label">
+                          Uma última página
+                        </span>
+
+                        <h3>Mas espera... ainda não acabou. 🎄</h3>
+
+                        <p>
+                          Depois de toda essa história, existe mais uma pequena
+                          surpresa esperando por você.
+
+                          Preparei uma última página especialmente para este Natal.
+                          E acho que seria uma pena terminar por aqui...
+                        </p>
+
+                        <a
+                          class="christmas-button"
+                          href="./FelizNatal❤.html"
+                        >
+                          <span aria-hidden="true">🎄</span>
+                          Abrir a última página
+                          <span aria-hidden="true">♡</span>
+                        </a>
+
+                      </div>
+
+                    </section>
+
+                    <!-- VOLTAR AO ENVELOPE -->
+
+                    <div style="text-align:center">
+                      <button
+                        class="back-button"
+                        id="backButton"
+                        type="button"
+                      >
+                        Voltar ao envelope
+                      </button>
+                    </div>
+
+                  </div>
+
+                  <div class="letter-decoration">♡</div>
                 </div>
 
-                <div class="letter-decoration">♡</div>
-              </div>
+              </article>
 
-            </article>
+              <!-- FRENTE DO ENVELOPE -->
 
-            <!-- FRENTE DO ENVELOPE -->
+              <div class="envelope-side"></div>
+              <div class="envelope-front"></div>
 
-            <div class="envelope-side"></div>
-            <div class="envelope-front"></div>
+              <!-- ABA SUPERIOR -->
 
-            <!-- ABA SUPERIOR -->
+              <div class="envelope-flap"></div>
 
-            <div class="envelope-flap"></div>
+              <!-- SELO -->
 
-            <!-- SELO -->
+              <button
+                class="heart-seal"
+                id="heartSeal"
+                type="button"
+                aria-label="Abrir o envelope"
+              >
+                ♥
+              </button>
 
-            <button
-              class="heart-seal"
-              id="heartSeal"
-              type="button"
-              aria-label="Abrir o envelope"
-            >
-              ♥
-            </button>
+            </div>
 
           </div>
 
+          <p class="envelope-hint" id="envelopeHint">
+            Toque no coração para abrir
+          </p>
+
+          <button
+            class="reopen-button"
+            id="reopenButton"
+            type="button"
+          >
+            Fechar envelope
+          </button>
+
         </div>
-
-        <p class="envelope-hint" id="envelopeHint">
-          Toque no coração para abrir
-        </p>
-
-        <button
-          class="reopen-button"
-          id="reopenButton"
-          type="button"
-        >
-          Fechar envelope
-        </button>
 
       </div>
 
@@ -1133,11 +1967,8 @@
   </main>
 
   <script>
-    // TIMER DE TESTE: 5 SEGUNDOS.
-
-   // Data-alvo: 25/12/2026 à meia-noite
-// Horário de Brasília (UTC-3).
-const targetDate = new Date("2026-12-25T00:00:00-03:00").getTime();
+    // NATAL: 25/12/2026 ÀS 00:00 (HORÁRIO DE BRASÍLIA).
+    const targetDate = Date.now() + 5000;
 
     // ELEMENTOS DO CONTADOR
 
@@ -1161,8 +1992,9 @@ const targetDate = new Date("2026-12-25T00:00:00-03:00").getTime();
     const letter = document.getElementById("letter");
     const continueButton = document.getElementById("continueButton");
     const backButton = document.getElementById("backButton");
-    const letterHome = letter.parentNode;
-    const letterHomeNextSibling = letter.nextSibling;
+    const storyIntro = document.getElementById("storyIntro");
+    const beginStoryButton = document.getElementById("beginStoryButton");
+    const envelopeExperience = document.getElementById("envelopeExperience");
 
     let envelopeIsOpen = false;
 
@@ -1190,6 +2022,18 @@ const targetDate = new Date("2026-12-25T00:00:00-03:00").getTime();
       }, 450);
     }
 
+    // COMEÇAR A EXPERIÊNCIA DA CARTA.
+
+    function beginStory() {
+      storyIntro.classList.add("is-leaving");
+
+      window.setTimeout(() => {
+        storyIntro.hidden = true;
+        envelopeExperience.classList.add("is-visible");
+        heartSeal.focus({ preventScroll: true });
+      }, 650);
+    }
+
     // ABRIR ENVELOPE.
 
     function openEnvelope() {
@@ -1211,47 +2055,55 @@ const targetDate = new Date("2026-12-25T00:00:00-03:00").getTime();
 
     // EXPANDIR A CARTA PARA REVELAR A HISTÓRIA COMPLETA.
 
+    let letterPlaceholder = null;
+
     function expandLetter() {
       if (letter.classList.contains("is-expanded")) return;
 
-      const startRect = letter.getBoundingClientRect();
+      // Guarda o lugar original da carta e a move para o body.
+      // Assim, nenhum elemento animado do envelope interfere
+      // no posicionamento fixed da carta.
 
-      // Move a carta para o body para centralizar em relação à tela inteira.
+      letterPlaceholder = document.createComment("posição original da carta");
+      letter.parentNode.insertBefore(letterPlaceholder, letter);
       document.body.appendChild(letter);
 
-      // Começa exatamente na posição original da folha.
-      letter.style.position = "fixed";
-      letter.style.top = `${startRect.top}px`;
-      letter.style.left = `${startRect.left}px`;
-      letter.style.width = `${startRect.width}px`;
-      letter.style.height = `${startRect.height}px`;
-      letter.style.transform = "none";
-      letter.style.transition = "none";
-
       letter.classList.add("is-expanded");
+
+      letter.setAttribute("role", "dialog");
+      letter.setAttribute("aria-modal", "true");
+      letter.setAttribute("aria-labelledby", "fullLetterHeading");
       letter.setAttribute("aria-label", "Carta completa");
 
-      // Força o navegador a registrar o estado inicial da animação.
-      void letter.offsetWidth;
+      document.body.classList.add("letter-is-open");
 
-      requestAnimationFrame(() => {
-        letter.removeAttribute("style");
-        backButton.focus({ preventScroll: true });
+      document.getElementById("fullLetterHeading").focus({
+        preventScroll: true
       });
     }
 
-    // VOLTAR À CARTA PEQUENA.
+    // VOLTAR À CARTA PEQUENA E DEVOLVÊ-LA AO ENVELOPE.
 
     function collapseLetter() {
       if (!letter.classList.contains("is-expanded")) return;
 
       letter.classList.remove("is-expanded");
-      letter.removeAttribute("aria-label");
-      letter.removeAttribute("style");
-
-      letterHome.insertBefore(letter, letterHomeNextSibling);
-
       letter.scrollTop = 0;
+
+      letter.removeAttribute("aria-label");
+      letter.removeAttribute("role");
+      letter.removeAttribute("aria-modal");
+      letter.removeAttribute("aria-labelledby");
+
+      document.body.classList.remove("letter-is-open");
+
+      if (letterPlaceholder && letterPlaceholder.parentNode) {
+        letterPlaceholder.parentNode.insertBefore(letter, letterPlaceholder);
+        letterPlaceholder.remove();
+      }
+
+      letterPlaceholder = null;
+
       continueButton.focus({ preventScroll: true });
     }
 
@@ -1278,10 +2130,50 @@ const targetDate = new Date("2026-12-25T00:00:00-03:00").getTime();
 
     // EVENTOS DO ENVELOPE.
 
+    beginStoryButton.addEventListener("click", beginStory);
     heartSeal.addEventListener("click", openEnvelope);
     reopenButton.addEventListener("click", closeEnvelope);
     continueButton.addEventListener("click", expandLetter);
     backButton.addEventListener("click", collapseLetter);
+
+    // TECLADO: ESC FECHA A CARTA E TAB PERMANECE DENTRO DELA.
+
+    document.addEventListener("keydown", (event) => {
+      if (!letter.classList.contains("is-expanded")) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        collapseLetter();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = letter.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        const focusIsOutside = !letter.contains(document.activeElement);
+
+        if (!first || !last) {
+          event.preventDefault();
+        } else if (
+          event.shiftKey &&
+          (document.activeElement === first || focusIsOutside)
+        ) {
+          event.preventDefault();
+          last.focus();
+        } else if (
+          !event.shiftKey &&
+          (document.activeElement === last || focusIsOutside)
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
 
     // ATUALIZAÇÃO DO CONTADOR.
 
@@ -1328,10 +2220,12 @@ const targetDate = new Date("2026-12-25T00:00:00-03:00").getTime();
 
     updateCountdown();
 
-    countdownInterval = window.setInterval(
-      updateCountdown,
-      1000
-    );
+    if (!hasRevealed) {
+      countdownInterval = window.setInterval(
+        updateCountdown,
+        1000
+      );
+    }
   </script>
 
 </body>
